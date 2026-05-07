@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Task</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <navbar>
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Job Portal</span>
+        </a>
+
+        <ul class="nav-links" id="navLink">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">Jobs</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+
+        <div class="auth">
+          <button id="loginBtn" onclick="openModal('loginModal')">Login</button>
+          <button
+            id="registerBtn"
+            onclick="openModal('registerModal')"
+            class="active"
+          >
+            Register
+          </button>
+
+        </div>
+        <button class="hamburger" id="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </navbar>
+
+    <!-- ✅ Login Modal — outside navbar -->
+    <div class="modal-overlay" id="loginModal">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('loginModal')">
+          <i class="fa-regular fa-circle-xmark"></i>
+        </button>
+        <form class="form-row" action="display.html" method="GET">
+          <div class="form-section">
+            <h3>Login</h3>
+            <div class="input-row">
+              <label>Email</label>
+              <input name="email" />
+            </div>
+            <div class="input-row">
+              <label>Password</label>
+              <input name="password" type="password" />
+            </div>
+          </div>
+          <div class="button-container">
+            <button type="submit" class="submit">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ✅ Register Modal — outside navbar -->
+    <div class="modal-overlay" id="registerModal">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('registerModal')">
+          <i class="fa-regular fa-circle-xmark"></i>
+        </button>
+        <form id="myForm" class="form-row">
+          <div class="form-section">
+            <h3>Personal Details</h3>
+            <div class="input-row">
+              <label>Full Name</label>
+              <input name="fname" />
+            </div>
+            <div class="input-row">
+              <label>Date of Birth</label>
+              <input placeholder="MM-DD-YYYY" name="dob" />
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Address Details</h3>
+            <div class="input-row">
+              <label>Address line 1</label>
+              <input name="address1" />
+            </div>
+            <div class="input-row">
+              <label>Address line 2</label>
+              <input name="address2" />
+            </div>
+            <div class="input-row">
+              <label>City</label>
+              <input name="city" />
+            </div>
+            <div class="input-row">
+              <label>State / Province</label>
+              <input name="state" />
+            </div>
+            <div class="input-row">
+              <label>Postal / Zip Code</label>
+              <input name="zip" />
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Contact Information</h3>
+            <div class="input-row">
+              <label>Email</label>
+              <input name="email" />
+            </div>
+            <div class="input-row">
+              <label>Contact Number</label>
+              <input placeholder="(000) 000-0000" name="contact" />
+            </div>
+            <div class="input-row">
+              <label>Password</label>
+              <input name="password" type="password" />
+            </div>
+          </div>
+
+          <div class="button-container">
+            <button type="submit" class="submit">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div>
+        <h1>Find Your Dream Job Today!</h1>
+        <p>
+          Connecting Talent with Opportunity: Your Gateway to Career Success
+        </p>
+      </div>
+
+      <div class="search-container">
+        <input type="text" placeholder="Job Title or Company" />
+
+        <select for="Select Location">
+          <option value="Select Location">Select Location</option>
+          <option>New York</option>
+          <option>London</option>
+          <option>Dubai</option>
+        </select>
+
+        <select for="Select Category">
+          <option value="Select Category">Select Category</option>
+          <option>IT</option>
+          <option>Marketing</option>
+          <option>Finance</option>
+        </select>
+
+        <button class="search-btn">
+          <i class="fa-solid fa-magnifying-glass-minus"></i>
+          Search Job
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="pair">
+          <div class="icon">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <div class="text">
+            <p>25,850</p>
+            <p>Jobs</p>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="icon">
+            <i class="fa-solid fa-people-group"></i>
+          </div>
+          <div class="text">
+            <p>10,250</p>
+            <p>Candidates</p>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="icon">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <div class="text">
+            <p>18,400</p>
+            <p>Companies</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="platforms">
+        <div class="platform">
+          <i class="fa-brands fa-spotify"></i>
+          <p>Spotify</p>
+        </div>
+        <div class="platform">
+          <i class="fa-brands fa-slack"></i>
+          <p>Slack</p>
+        </div>
+        <div class="platform">
+          <i class="fa-brands fa-slack"></i>
+          <p>Adobe</p>
+        </div>
+        <div class="platform">
+          <i class="fa-brands fa-asymmetrik"></i>
+          <p>Asana</p>
+        </div>
+        <div class="platform">
+          <i class="fa-solid fa-timeline"></i>
+          <p>Linear</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Jobs Available Section -->
+    <section class="recent-jobs">
+      <h2>Recent Jobs Available</h2>
+      <div class="view-all">
+        <p>
+          Contrary to popular belief, Lorem Ipsum is not simply random text.
+        </p>
+        <a href="">View all</a>
+      </div>
+
+      <div class="jobs">
+        <div class="job-pair">
+          <div class="job-top">
+            <span>10 min ago</span
+            ><span><i class="fa-regular fa-square-plus"></i></span>
+          </div>
+          <div class="job-heading">
+            <img src="./assets/image.png" alt="Job1" />
+            <div class="job-text">
+              <h4>Forward Security Director</h4>
+              <p>Lorem ipsum dolor sit amet</p>
+            </div>
+          </div>
+          <div class="job-details">
+            <div class="details">
+              <span><i class="fa-solid fa-briefcase"></i></span>
+              <span>Hotels & Tourism</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-regular fa-clock"></i></span>
+              <span>Full Time</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-solid fa-wallet"></i></span>
+              <span>$40000-$42000</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-solid fa-location-dot"></i></span>
+              <span>New York, USA</span>
+            </div>
+            <button class="job-btn">Job Details</button>
+          </div>
+        </div>
+        <div class="job-pair">
+          <div class="job-top">
+            <span>12 min ago</span
+            ><span><i class="fa-regular fa-square-plus"></i></span>
+          </div>
+          <div class="job-heading">
+            <img src="./assets/segmentation.png" alt="Job1" />
+            <div class="job-text">
+              <h4>Regional Creative Facilitator</h4>
+              <p>Sed ut perspiciatis unde omnis</p>
+            </div>
+          </div>
+          <div class="job-details">
+            <div class="details">
+              <span><i class="fa-solid fa-briefcase"></i></span>
+              <span>Media</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-regular fa-clock"></i></span>
+              <span>Part Time</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-solid fa-wallet"></i></span>
+              <span>$28000-$32000</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-solid fa-location-dot"></i></span>
+              <span>Los Angeles, USA</span>
+            </div>
+            <button class="job-btn">Job Details</button>
+          </div>
+        </div>
+        <div class="job-pair">
+          <div class="job-top">
+            <span>15 min ago</span
+            ><span><i class="fa-regular fa-square-plus"></i></span>
+          </div>
+          <div class="job-heading">
+            <img src="./assets/loop.png" alt="Job1" />
+            <div class="job-text">
+              <h4>Internal Integration Planner</h4>
+              <p>Nemo enim ipsam voluptatem quia voluptas</p>
+            </div>
+          </div>
+          <div class="job-details">
+            <div class="details">
+              <span><i class="fa-solid fa-briefcase"></i></span>
+              <span>Construction</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-regular fa-clock"></i></span>
+              <span>Full Time</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-solid fa-wallet"></i></span>
+              <span>$48000-$50000</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-solid fa-location-dot"></i></span>
+              <span>Texas, USA</span>
+            </div>
+            <button class="job-btn">Job Details</button>
+          </div>
+        </div>
+        <div class="job-pair">
+          <div class="job-top">
+            <span>24 min ago</span
+            ><span><i class="fa-regular fa-square-plus"></i></span>
+          </div>
+          <div class="job-heading">
+            <img src="./assets/segmented-circle-arrow.png" alt="Job1" />
+            <div class="job-text">
+              <h4>District Intranet Director</h4>
+              <p>Ut enim ad minima veniam</p>
+            </div>
+          </div>
+          <div class="job-details">
+            <div class="details">
+              <span><i class="fa-solid fa-briefcase"></i></span>
+              <span>Commerce</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-regular fa-clock"></i></span>
+              <span>Full Time</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-solid fa-wallet"></i></span>
+              <span>$42000-$48000</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-solid fa-location-dot"></i></span>
+              <span>Florida, USA</span>
+            </div>
+            <button class="job-btn">Job Details</button>
+          </div>
+        </div>
+        <div class="job-pair">
+          <div class="job-top">
+            <span>26 min ago</span
+            ><span><i class="fa-regular fa-square-plus"></i></span>
+          </div>
+          <div class="job-heading">
+            <img src="./assets/circle.png" alt="Job1" />
+            <div class="job-text">
+              <h4>Corporate Tactics Facilitator</h4>
+              <p>Duis aute irure dolor in reprehenderit</p>
+            </div>
+          </div>
+          <div class="job-details">
+            <div class="details">
+              <span><i class="fa-solid fa-briefcase"></i></span>
+              <span>Commerce</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-regular fa-clock"></i></span>
+              <span>Full Time</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-solid fa-wallet"></i></span>
+              <span>$38000-$40000</span>
+            </div>
+            <div class="details">
+              <span><i class="fa-solid fa-location-dot"></i></span>
+              <span>Boston, USA</span>
+            </div>
+            <button class="job-btn">Job Details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse By Category Section -->
+    <section class="category">
+      <h2>Browse By Category</h2>
+      <p>
+        Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+        accusantium doloremque laudantium
+      </p>
+
+      <div class="category-cards">
+        <div class="card">
+          <i class="fa-solid fa-plant-wilt"></i>
+          <h4>Agriculture</h4>
+          <span>1254 Jobs</span>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-industry"></i>
+          <h4>Metal Production</h4>
+          <span>1254 Jobs</span>
+        </div>
+        <div class="card">
+          <i class="fa-brands fa-squarespace"></i>
+          <h4>Commerce</h4>
+          <span>1254 Jobs</span>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-hammer"></i>
+          <h4>Construction</h4>
+          <span>1254 Jobs</span>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-landmark"></i>
+          <h4>Hotels & Tourism</h4>
+          <span>1254 Jobs</span>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <h4>Education</h4>
+          <span>1254 Jobs</span>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-dollar-sign"></i>
+          <h4>Financial Services</h4>
+          <span>1254 Jobs</span>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-car"></i>
+          <h4>Transport</h4>
+          <span>1254 Jobs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Good Life Good Company Section -->
+    <section>
+      <div class="search-jobs">
+        <div class="search-job-img">
+          <img src="./assets/Company's Black Cat-4.png" alt="Black Cat-4" />
+        </div>
+        <div class="search-job-text">
+          <h2>Good Life Comes With A Good Company</h2>
+          <p>
+            Contrary to popular belief, Lorem Ipsum is not simply random text.
+            It has roots in a piece of classical Latin literature from 45 BC,
+            making it over 2000 years old. Richard McClintock, a Latin professor
+            at Hampden-Sydney College in Virginia, looked up one of the more
+            obscure Latin words, consectetur, from a Lorem Ipsum passage, and
+            going through the cites of the word in classical literature,
+            discovered the undoubtable source.
+          </p>
+          <div class="jobs-btn">
+            <button class="search-job-btn">Search Job</button>
+            <a class="learn-more-btn" href="">Learn more</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="company-stats">
+        <div class="stat-pair">
+          <h3>12k+</h3>
+          <h4>Clients Worldwide</h4>
+          <p>
+            Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+            accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
+            quae ab illo inventore veritatis et quasi architecto beatae vitae
+            dicta sunt explicabo.
+          </p>
+        </div>
+        <div class="stat-pair">
+          <h3>20k+</h3>
+          <h4>Active Resume</h4>
+          <p>
+            Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+            accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
+            quae ab illo inventore veritatis et quasi architecto beatae vitae
+            dicta sunt explicabo.
+          </p>
+        </div>
+        <div class="stat-pair">
+          <h3>18k+</h3>
+          <h4>Companies</h4>
+          <p>
+            Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+            accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
+            quae ab illo inventore veritatis et quasi architecto beatae vitae
+            dicta sunt explicabo.
+          </p>
+        </div>
+      </div>
+
+      <div class="future-bg">
+        <div class="future-text">
+          <h2>Create A Better Future For Yourself</h2>
+          <p>
+            Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+            accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
+            quae ab illo inventore veritatis et quasi architecto beatae vitae
+            dicta sunt explicabo.
+          </p>
+          <button class="search-job-btn">Search Job</button>
+        </div>
+        <div class="future-img">
+          <img src="./assets/team.png" alt="team" />
+          <img src="./assets/team.png" alt="team" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+      <h2>Testimonials from our Customers</h2>
+      <p>
+        Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse
+        quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo
+        voluptas nulla pariatur?"
+      </p>
+      <div class="testimonial-cards">
+        <div class="tcard">
+          <img src="./assets/stars.png" alt="stars" />
+          <h4>Amazing Services</h4>
+          <p>
+            Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut
+            fugit, sed quia consequuntur magni dolores eos qui ratione
+            voluptatem sequi nesciunt.
+          </p>
+          <i class="fa-solid fa-quote-left"></i>
+          <div class="testimonial-footer">
+            <img src="./assets/Company's Black Cat-4.png" alt="Cat4" />
+            <div class="testimonial-client">
+              <h5>Marco Kihn</h5>
+              <p>Happy Client</p>
+            </div>
+          </div>
+        </div>
+        <div class="tcard">
+          <img src="./assets/stars.png" alt="stars" />
+          <h4>Everything Simple</h4>
+          <p>
+            Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut
+            fugit, sed quia consequuntur magni dolores eos qui ratione
+            voluptatem sequi nesciunt.
+          </p>
+          <i class="fa-solid fa-quote-left"></i>
+          <div class="testimonial-footer">
+            <img src="./assets/Company's Black Cat-4.png" alt="Cat4" />
+            <div class="testimonial-client">
+              <h5>Marco Kihn</h5>
+              <p>Happy Client</p>
+            </div>
+          </div>
+        </div>
+        <div class="tcard">
+          <img src="./assets/stars.png" alt="stars" />
+          <h4>Awesome Thankyou!</h4>
+          <p>
+            Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut
+            fugit, sed quia consequuntur magni dolores eos qui ratione
+            voluptatem sequi nesciunt.
+          </p>
+          <i class="fa-solid fa-quote-left"></i>
+          <div class="testimonial-footer">
+            <img src="./assets/Company's Black Cat-4.png" alt="Cat4" />
+            <div class="testimonial-client">
+              <h5>Marco Kihn</h5>
+              <p>Happy Client</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New & Blogs Section -->
+    <section class="blogs">
+      <h2>News and Blogs</h2>
+      <div class="blogs-text">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+        <span><a href="">View All</a></span>
+      </div>
+
+      <div class="blog-new-card">
+        <div class="blogs-card">
+          <div class="blog-image">
+            <img src="./assets/Company's Black Cat-4.png" alt="Cat4" />
+            <span class="badge">News</span>
+          </div>
+          <p>30 March 2024</p>
+          <h4>
+            At vero eos et accusamus et iusto odio dignissimos ducimus qui
+            blanditiis praesentium
+          </h4>
+          <span
+            ><a href="">Read more <i class="fa-solid fa-arrow-right"></i></a
+          ></span>
+        </div>
+        <div class="blogs-card">
+          <div class="blog-image">
+            <img src="./assets/Company's Black Cat-4.png" alt="Cat4" />
+            <span class="badge">News</span>
+          </div>
+          <p>30 March 2024</p>
+          <h4>
+            At vero eos et accusamus et iusto odio dignissimos ducimus qui
+            blanditiis praesentium
+          </h4>
+          <span
+            ><a href="">Read more <i class="fa-solid fa-arrow-right"></i></a
+          ></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <section class="footer-base">
+      <div class="footer">
+        <div class="footer-part1">
+          <h4><i class="fa-solid fa-briefcase"></i> Job</h4>
+          <p>
+            At vero eos et accusamus et iusto odio dignissimos ducimus qui
+            blanditiis praesentium voluptatum et quas.
+          </p>
+        </div>
+        <div class="footer-part2">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="">About Us</a></li>
+            <li><a href="">Our Team</a></li>
+            <li><a href="">Partners</a></li>
+            <li><a href="">For Candidates</a></li>
+            <li><a href="">For Employers</a></li>
+          </ul>
+        </div>
+        <div class="footer-part3">
+          <h4>Job Categories</h4>
+          <ul>
+            <li><a href="">Telecommunications</a></li>
+            <li><a href="">Hotels & Tourism</a></li>
+            <li><a href="">Construction</a></li>
+            <li><a href="">Education</a></li>
+            <li><a href="">Financial Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-part4">
+          <h4>Newsletter</h4>
+          <p>At vero eos et accusamus et iusto odio dignissimos</p>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="Email Address"
+          />
+          <button class="subs-btn">Subscribe Now</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright Job Portal 2024. Designed by Dania Waheed</p>
+        <p><a href="">Privacy Policy</a></p>
+        <p><a href="">Terms & Conditions</a></p>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

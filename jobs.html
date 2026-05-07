@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+</head>
+<style>
+
+</style>
+<body>
+     <!-- Navbar -->
+    <navbar>
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Job Portal</span>
+        </a>
+
+        <ul class="nav-links" id="navLink">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">Jobs</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+
+        <div class="auth">
+          <button id="loginBtn" onclick="openModal('loginModal')">Login</button>
+          <button
+            id="registerBtn"
+            onclick="openModal('registerModal')"
+            class="active"
+          >
+            Register
+          </button>
+
+        </div>
+        <button class="hamburger" id="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </navbar>
+
+    <!-- ✅ Login Modal — outside navbar -->
+    <div class="modal-overlay" id="loginModal">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('loginModal')">
+          <i class="fa-regular fa-circle-xmark"></i>
+        </button>
+        <form class="form-row" action="display.html" method="GET">
+          <div class="form-section">
+            <h3>Login</h3>
+            <div class="input-row">
+              <label>Email</label>
+              <input name="email" />
+            </div>
+            <div class="input-row">
+              <label>Password</label>
+              <input name="password" type="password" />
+            </div>
+          </div>
+          <div class="button-container">
+            <button type="submit" class="submit">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ✅ Register Modal — outside navbar -->
+    <div class="modal-overlay" id="registerModal">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('registerModal')">
+          <i class="fa-regular fa-circle-xmark"></i>
+        </button>
+        <form id="myForm" class="form-row">
+          <div class="form-section">
+            <h3>Personal Details</h3>
+            <div class="input-row">
+              <label>Full Name</label>
+              <input name="fname" />
+            </div>
+            <div class="input-row">
+              <label>Date of Birth</label>
+              <input placeholder="MM-DD-YYYY" name="dob" />
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Address Details</h3>
+            <div class="input-row">
+              <label>Address line 1</label>
+              <input name="address1" />
+            </div>
+            <div class="input-row">
+              <label>Address line 2</label>
+              <input name="address2" />
+            </div>
+            <div class="input-row">
+              <label>City</label>
+              <input name="city" />
+            </div>
+            <div class="input-row">
+              <label>State / Province</label>
+              <input name="state" />
+            </div>
+            <div class="input-row">
+              <label>Postal / Zip Code</label>
+              <input name="zip" />
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Contact Information</h3>
+            <div class="input-row">
+              <label>Email</label>
+              <input name="email" />
+            </div>
+            <div class="input-row">
+              <label>Contact Number</label>
+              <input placeholder="(000) 000-0000" name="contact" />
+            </div>
+            <div class="input-row">
+              <label>Password</label>
+              <input name="password" type="password" />
+            </div>
+          </div>
+
+          <div class="button-container">
+            <button type="submit" class="submit">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section class="job">
+        <h1>Job</h1>
+    </section>
+
+    
+</body>
+</html>
